@@ -302,8 +302,8 @@ export default function ComplianceHub() {
         {/* Legal Contact Box */}
         <div className="mt-8 text-center text-xs text-[#4A4644] font-medium">
           For compliance, merchant audit inquiries, or MSA agreements, reach our legal desk at{' '}
-          <a href="mailto:axs.labs28@gmail.com" className="text-[#8E4A4D] font-bold hover:underline">
-            axs.labs28@gmail.com
+          <a href="mailto:contact.axslabs@gmail.com" className="text-[#8E4A4D] font-bold hover:underline">
+            contact.axslabs@gmail.com
           </a>{' '}
           or call our enterprise governance line at{' '}
           <a href="tel:+917003951988" className="text-[#8E4A4D] font-bold hover:underline">

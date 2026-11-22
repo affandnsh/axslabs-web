@@ -102,12 +102,12 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:axs.labs28@gmail.com"
+                href="mailto:contact.axslabs@gmail.com"
                 aria-label="Email AXS Labs"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-[#2E2E2E] text-xs font-bold border border-white/90 transition-all duration-200"
               >
                 <Mail className="w-3.5 h-3.5 text-[#8E4A4D]" />
-                <span>axs.labs28@gmail.com</span>
+                <span>contact.axslabs@gmail.com</span>
               </a>
             </div>
           </div>
@@ -175,8 +175,8 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-[#8E4A4D] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold block text-[#2E2E2E]">Official Inquiries:</span>
-                  <a href="mailto:axs.labs28@gmail.com" className="hover:text-[#8E4A4D] font-bold text-[#2E2E2E]">
-                    axs.labs28@gmail.com
+                  <a href="mailto:contact.axslabs@gmail.com" className="hover:text-[#8E4A4D] font-bold text-[#2E2E2E]">
+                    contact.axslabs@gmail.com
                   </a>
                 </div>
               </div>

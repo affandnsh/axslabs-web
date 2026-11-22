@@ -218,7 +218,10 @@ export default function ConsultationModal({ isOpen, onClose }) {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <p className="text-[10px] text-center text-[#4A4644] mt-2 font-medium">
-                    Direct line with Affan Danish & AXS Labs Core Technical Team. No spam guaranteed.
+                    Direct line with Affan Danish &amp; AXS Labs Core Technical Team. Prefer email? Reach us at{' '}
+                    <a href="mailto:contact.axslabs@gmail.com" className="text-[#8E4A4D] font-bold hover:underline">
+                      contact.axslabs@gmail.com
+                    </a>
                   </p>
                 </div>
               </form>
@@ -232,7 +235,10 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 Connecting to AXS Labs WhatsApp
               </h3>
               <p className="text-xs text-[#4A4644] max-w-xs mx-auto font-medium">
-                Opening verified WhatsApp chat with Founder Affan Danish (+91 7003951988) with your restaurant dossier...
+                Opening verified WhatsApp chat with Founder Affan Danish (+91 7003951988) with your restaurant dossier... You can also email us directly at{' '}
+                <a href="mailto:contact.axslabs@gmail.com" className="text-[#8E4A4D] font-bold underline">
+                  contact.axslabs@gmail.com
+                </a>
               </p>
               <div className="pt-2">
                 <button

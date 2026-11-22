@@ -34,7 +34,8 @@ import {
   Phone,
   MessageCircle,
   FileCheck2,
-  Building2
+  Building2,
+  Mail
 } from 'lucide-react';
 
 export default function ServicesPage({ onOpenConsultation }) {
@@ -842,6 +843,14 @@ export default function ServicesPage({ onOpenConsultation }) {
                   <MessageCircle className="w-4 h-4 text-[#AEBF97]" />
                   <span>WhatsApp +91 70039 51988</span>
                 </a>
+
+                <a
+                  href="mailto:contact.axslabs@gmail.com"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-[#FAF0E6] text-xs font-bold border border-white/20 transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#FAF0E6]" />
+                  <span>contact.axslabs@gmail.com</span>
+                </a>
               </div>
             </div>
           </div>
@@ -1006,6 +1015,18 @@ export default function ServicesPage({ onOpenConsultation }) {
                 </motion.div>
               )}
             </AnimatePresence>
+          </div>
+
+          {/* Legal Compliance Contact Desk */}
+          <div className="mt-8 text-center text-xs text-[#4A4644] font-medium">
+            For compliance, merchant audit inquiries, or enterprise agreements, reach our legal desk at{' '}
+            <a href="mailto:contact.axslabs@gmail.com" className="text-[#8E4A4D] font-bold hover:underline">
+              contact.axslabs@gmail.com
+            </a>{' '}
+            or call our enterprise governance line at{' '}
+            <a href="tel:+917003951988" className="text-[#8E4A4D] font-bold hover:underline">
+              +91 7003951988
+            </a>.
           </div>
 
         </div>

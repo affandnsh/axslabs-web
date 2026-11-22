@@ -55,11 +55,12 @@ A premium, conversion-focused agency web application built for **AXS Labs**, a K
 ## 🛡 Security & Web Check Compliance
 
 - `vercel.json`: Strict Content Security Policy (CSP), HSTS preload, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, and SPA rewrite rule (`{"source": "/(.*)", "destination": "/index.html"}`).
-- `public/.well-known/security.txt`: Security contact disclosure (Expires 2027-12-31).
+- `public/.well-known/security.txt`: Security contact disclosure (`mailto:contact.axslabs@gmail.com`, Expires 2027-12-31).
 - `public/og-banner.png` & `public/og-banner.svg`: 1200x630 social preview image.
 - WCAG AA color contrast compliant (`#4A4644` / `#2E2E2E`).
 - Sequential heading hierarchy (`h1` -> `h2` -> `h3` -> `h4`).
 - Non-render-blocking Google Fonts with async preload.
+- Official Agency Inquiries: `contact.axslabs@gmail.com`
 
 ## 🚀 Running Locally
 
