@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Building2, 
@@ -10,7 +11,8 @@ import {
   Award, 
   Compass, 
   HeartHandshake,
-  UserCheck
+  UserCheck,
+  ArrowRight
 } from 'lucide-react';
 
 export default function About({ onOpenConsultation }) {
@@ -32,6 +34,20 @@ export default function About({ onOpenConsultation }) {
   return (
     <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative bg-[#FAF0E6]">
       <div className="max-w-7xl mx-auto">
+        {/* Section Heading First for strict sequential hierarchy */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-bold text-[#8E4A4D] uppercase tracking-wider mb-3">
+            <UserCheck className="w-3.5 h-3.5 text-[#C77389]" />
+            <span>Leadership &amp; Agency Mission</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2E2E2E] tracking-tight leading-tight">
+            Building Independent Digital Ecosystems For Modern Restaurants
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-[#4A4644] font-medium leading-relaxed">
+            At <strong className="text-[#8E4A4D]">AXS Labs</strong>, we don't build generic marketing websites. We architect end-to-end proprietary infrastructure—combining conversational WhatsApp AI, smart on-premise NFC hardware, zero-commission ordering channels, and high-converting multimedia storytelling.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Visual Leadership Card */}
@@ -58,23 +74,23 @@ export default function About({ onOpenConsultation }) {
                 Affan Danish
               </h3>
               <p className="text-xs font-bold text-[#8E4A4D] uppercase tracking-wider">
-                Founder & Principal Infrastructure Architect
+                Founder &amp; Principal Infrastructure Architect
               </p>
 
-              <blockquote className="mt-5 text-sm text-[#2E2E2E]/80 italic leading-relaxed bg-[#FAF0E6]/80 p-4 rounded-2xl border border-[#8F8A87]/15">
+              <blockquote className="mt-5 text-sm text-[#2E2E2E] italic leading-relaxed bg-[#FAF0E6] p-4 rounded-2xl border border-[#8F8A87]/20 font-medium">
                 "For decades, Kolkata's legendary restaurants built customer loyalty through culinary excellence and unmatched warmth. But over the last ten years, aggregator monopolies stepped in between restaurants and their guests—taxing 30% on every order and locking away customer numbers. AXS Labs was founded to hand that sovereignty, data, and margin back to restaurant founders."
               </blockquote>
 
-              <div className="mt-6 pt-5 border-t border-[#8F8A87]/15 grid grid-cols-2 gap-4 text-xs">
+              <div className="mt-6 pt-5 border-t border-[#8F8A87]/20 grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-[#8F8A87] block text-[10px] uppercase font-bold">Direct Line</span>
-                  <a href="tel:+919123004152" className="font-bold text-[#8E4A4D] hover:underline">
+                  <span className="text-[#4A4644] block text-[10px] uppercase font-bold">Direct Line</span>
+                  <a href="tel:+919123004152" className="font-extrabold text-[#8E4A4D] hover:underline">
                     +91 9123004152
                   </a>
                 </div>
                 <div>
-                  <span className="text-[#8F8A87] block text-[10px] uppercase font-bold">Base of Operations</span>
-                  <span className="font-bold text-[#2E2E2E]">Kolkata 700014, WB</span>
+                  <span className="text-[#4A4644] block text-[10px] uppercase font-bold">Base of Operations</span>
+                  <span className="font-extrabold text-[#2E2E2E]">Kolkata 700014, WB</span>
                 </div>
               </div>
             </div>
@@ -91,54 +107,43 @@ export default function About({ onOpenConsultation }) {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold text-[#8E4A4D] uppercase tracking-wider mb-4">
-              <UserCheck className="w-3.5 h-3.5 text-[#C77389]" />
-              <span>Leadership & Agency Mission</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2E2E2E] tracking-tight leading-tight">
-              Building Independent Digital Ecosystems For Modern Restaurants
-            </h2>
-
-            <p className="mt-5 text-base text-[#2E2E2E]/80 leading-relaxed">
-              At <strong className="text-[#8E4A4D]">AXS Labs</strong>, we don't build generic marketing websites. We architect end-to-end proprietary infrastructure—combining conversational WhatsApp AI, smart on-premise NFC hardware, zero-commission ordering channels, and high-converting multimedia storytelling.
-            </p>
-
-            <p className="mt-3 text-sm text-[#2E2E2E]/75 leading-relaxed">
+            <p className="text-sm text-[#4A4644] font-medium leading-relaxed mb-6">
               Based in Kolkata and expanding across East India and pan-national culinary hubs, we partner with independent restaurateurs, cloud kitchens, and multi-outlet dining groups to automate labor-intensive front-desk operations while turning first-time diners into high-frequency regulars.
             </p>
 
             {/* Strategic Pillars */}
-            <div className="mt-8 space-y-4">
+            <div className="space-y-4">
               {leadershipHighlights.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-white/55 border border-white/80 shadow-sm flex items-start gap-3.5">
+                <div key={idx} className="p-4 rounded-2xl bg-white/65 border border-white/90 shadow-sm flex items-start gap-3.5">
                   <div className="w-6 h-6 rounded-xl bg-[#8E4A4D]/10 text-[#8E4A4D] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle className="w-3.5 h-3.5 text-[#8E4A4D]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[#2E2E2E]">{item.title}</h4>
-                    <p className="text-xs text-[#2E2E2E]/70 mt-0.5 leading-relaxed">{item.description}</p>
+                    <p className="text-xs text-[#4A4644] font-medium mt-0.5 leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Bottom Action */}
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#8E4A4D] hover:bg-[#783e41] text-[#FAF0E6] font-semibold text-sm shadow-md transition-all duration-200"
+                aria-label="Partner with AXS Labs"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#8E4A4D] hover:bg-[#783e41] text-[#FAF0E6] font-bold text-sm shadow-md transition-all duration-200 focus:ring-2 focus:ring-[#8E4A4D]/50"
               >
                 <span>Partner With AXS Labs</span>
                 <HeartHandshake className="w-4 h-4 text-[#AEBF97]" />
               </button>
 
-              <a
-                href="#compliance"
-                className="text-xs font-semibold text-[#8F8A87] hover:text-[#2E2E2E] underline underline-offset-4"
+              <Link
+                to="/services#policies"
+                className="text-xs font-bold text-[#8E4A4D] hover:text-[#2E2E2E] underline underline-offset-4 flex items-center gap-1"
               >
-                View Legal & Regulatory Compliance
-              </a>
+                <span>View Legal &amp; Regulatory Compliance</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </motion.div>
 

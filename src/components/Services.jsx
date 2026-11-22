@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { 
   Bot, 
   Globe, 
@@ -9,19 +10,10 @@ import {
   CheckCircle, 
   ArrowRight, 
   Sparkles,
-  Smartphone,
-  QrCode,
-  Users,
-  Search,
-  Star,
-  Zap,
-  ShoppingBag,
-  BellRing
+  Zap
 } from 'lucide-react';
 
 export default function Services({ onOpenConsultation }) {
-  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
-
   const services = [
     {
       id: 'ai-automation',
@@ -64,8 +56,8 @@ export default function Services({ onOpenConsultation }) {
       tagline: 'Turn Anonymous Diners Into Lifelong High-Value Patrons.',
       description: 'Stop letting third-party platforms hide your guests’ phone numbers and preferences. Centralize your guest database, track lifetime order histories, dietary tags, anniversaries, and average spend per cover.',
       icon: Database,
-      accentColor: '#8F8A87',
-      badgeBg: 'bg-[#8F8A87]/15 text-[#2E2E2E]',
+      accentColor: '#8E4A4D',
+      badgeBg: 'bg-[#8E4A4D]/10 text-[#8E4A4D]',
       deliverables: [
         'Centralized Restaurant Guest Database',
         'Dine-in, Takeaway & Delivery Order Histories',
@@ -81,8 +73,8 @@ export default function Services({ onOpenConsultation }) {
       tagline: 'Precision WhatsApp Broadcasts That Pack Tables On Slow Weekdays.',
       description: 'Deploy targeted WhatsApp campaigns, automated birthday perks, mid-week lunch combos, and automated win-back triggers for patrons who haven’t visited in 30 days.',
       icon: Megaphone,
-      accentColor: '#D8959B',
-      badgeBg: 'bg-[#D8959B]/20 text-[#8E4A4D]',
+      accentColor: '#C77389',
+      badgeBg: 'bg-[#C77389]/20 text-[#8E4A4D]',
       deliverables: [
         'WhatsApp Verified Green Tick Broadcast Campaigns',
         'Automated Inactive Diner Re-engagement Flows',
@@ -98,8 +90,8 @@ export default function Services({ onOpenConsultation }) {
       tagline: 'Dominate Kolkata Food Searches and Outrank Competitors.',
       description: 'Comprehensive local SEO, Google Business Profile optimization, automated positive review generation at the dining table, and algorithmic reputation management.',
       icon: TrendingUp,
-      accentColor: '#AEBF97',
-      badgeBg: 'bg-[#AEBF97]/25 text-[#2E2E2E]',
+      accentColor: '#8E4A4D',
+      badgeBg: 'bg-[#AEBF97]/30 text-[#2E2E2E]',
       deliverables: [
         'Hyperlocal Google Maps & Search Engine Optimization',
         'Automated 5-Star Review Funnels via Smart QR Standees',
@@ -119,14 +111,14 @@ export default function Services({ onOpenConsultation }) {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold text-[#8E4A4D] uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-bold text-[#8E4A4D] uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#C77389]" />
             <span>End-to-End Restaurant Stack</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2E2E2E] tracking-tight">
             Core Digital Infrastructure Services
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#2E2E2E]/70 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#4A4644] font-medium leading-relaxed">
             Engineered exclusively for restaurant owners who refuse to sacrifice 30% of their top line to aggregator monopolies.
           </p>
         </div>
@@ -145,13 +137,13 @@ export default function Services({ onOpenConsultation }) {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className={`glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/70 hover:border-[#C77389]/40 hover:shadow-glass-hover transition-all duration-300 relative group overflow-hidden ${
-                  isFeatured ? 'bg-white/50' : 'bg-white/35'
+                className={`glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/80 hover:border-[#8E4A4D]/40 hover:shadow-glass-hover transition-all duration-300 relative group overflow-hidden ${
+                  isFeatured ? 'bg-white/60' : 'bg-white/45'
                 }`}
               >
                 {/* Subtle colored accent glow on top edge */}
                 <div 
-                  className="absolute top-0 left-0 right-0 h-1.5 opacity-60 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-0 left-0 right-0 h-1.5 opacity-70 group-hover:opacity-100 transition-opacity"
                   style={{ backgroundColor: service.accentColor }}
                 />
 
@@ -176,20 +168,20 @@ export default function Services({ onOpenConsultation }) {
                   <h3 className="text-xl sm:text-2xl font-bold text-[#2E2E2E] group-hover:text-[#8E4A4D] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#8E4A4D] mt-1 mb-3">
+                  <p className="text-xs font-bold text-[#8E4A4D] mt-1 mb-3">
                     {service.tagline}
                   </p>
-                  <p className="text-sm text-[#2E2E2E]/75 leading-relaxed mb-6">
+                  <p className="text-sm text-[#4A4644] font-medium leading-relaxed mb-6">
                     {service.description}
                   </p>
 
                   {/* Deliverables Checklist */}
-                  <div className="space-y-2.5 pt-4 border-t border-[#8F8A87]/15">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#8F8A87] mb-2">
+                  <div className="space-y-2.5 pt-4 border-t border-[#8F8A87]/20">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#4A4644] mb-2">
                       Included Capabilities:
                     </div>
                     {service.deliverables.map((item, dIdx) => (
-                      <div key={dIdx} className="flex items-start gap-2.5 text-xs text-[#2E2E2E]/90">
+                      <div key={dIdx} className="flex items-start gap-2.5 text-xs text-[#2E2E2E] font-medium">
                         <CheckCircle className="w-4 h-4 text-[#AEBF97] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
@@ -198,15 +190,16 @@ export default function Services({ onOpenConsultation }) {
                 </div>
 
                 {/* Bottom Impact Metric & Action */}
-                <div className="mt-8 pt-4 border-t border-[#8F8A87]/15">
-                  <div className="text-[11px] text-[#2E2E2E]/80 bg-[#FAF0E6] p-3 rounded-2xl border border-[#8F8A87]/15 mb-4">
-                    <span className="font-bold text-[#8E4A4D]">ROI Impact: </span>
+                <div className="mt-8 pt-4 border-t border-[#8F8A87]/20">
+                  <div className="text-[11px] text-[#2E2E2E] bg-[#FAF0E6] p-3 rounded-2xl border border-[#8F8A87]/20 mb-4 font-medium">
+                    <span className="font-extrabold text-[#8E4A4D]">ROI Impact: </span>
                     {service.metrics}
                   </div>
 
                   <button
                     onClick={onOpenConsultation}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-[#8E4A4D] bg-white/70 hover:bg-[#8E4A4D] hover:text-[#FAF0E6] border border-white/80 transition-all duration-200 group-hover:shadow-sm"
+                    aria-label={`Deploy ${service.title} in your restaurant`}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-[#8E4A4D] bg-white hover:bg-[#8E4A4D] hover:text-[#FAF0E6] border border-white/90 transition-all duration-200 group-hover:shadow-sm"
                   >
                     <span>Deploy in Your Restaurant</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -216,6 +209,37 @@ export default function Services({ onOpenConsultation }) {
             );
           })}
         </div>
+
+        {/* Prominent Explore Full Architecture & Investment Plans Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-14 p-6 sm:p-8 rounded-3xl glass-card border border-white/90 shadow-glass flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-white/70 via-white/50 to-[#E1C7BA]/30"
+        >
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8E4A4D]/10 text-[#8E4A4D] text-xs font-bold uppercase tracking-wider mb-2">
+              <Zap className="w-3 h-3 text-[#C77389]" />
+              <span>Full System Architecture &amp; Pricing</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black text-[#2E2E2E]">
+              Looking for our 4-Pillar Infrastructure, 11 Automations &amp; Implementation Plans?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A4644] font-medium mt-1">
+              Explore how AXS Lync, AXS CRM, AXS Studio, and AXS Intelligence combine into a single autonomous system with transparent one-time pricing.
+            </p>
+          </div>
+
+          <Link
+            to="/services"
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#8E4A4D] hover:bg-[#783e41] text-[#FAF0E6] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 focus:ring-2 focus:ring-[#8E4A4D]/50"
+            aria-label="Explore Full Services and Pricing"
+          >
+            <span>Explore Full Services &amp; Pricing</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

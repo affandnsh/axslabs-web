@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF0E6" />
+      <stop offset="60%" stop-color="#FAF0E6" />
+      <stop offset="100%" stop-color="#E1C7BA" />
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8E4A4D" />
+      <stop offset="50%" stop-color="#C77389" />
+      <stop offset="100%" stop-color="#8E4A4D" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#8E4A4D" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+
+  <!-- Subtle Ambient Glow Orbs -->
+  <circle cx="1050" cy="120" r="280" fill="#D8959B" opacity="0.25" filter="blur(60px)" />
+  <circle cx="150" cy="500" r="220" fill="#AEBF97" opacity="0.30" filter="blur(50px)" />
+  <circle cx="600" cy="300" r="350" fill="#FAF0E6" opacity="0.6" />
+
+  <!-- Outer Glass Frame -->
+  <rect x="60" y="50" width="1080" height="530" rx="36" fill="#FAF0E6" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="2" filter="url(#softShadow)" />
+
+  <!-- Brand Badge -->
+  <g transform="translate(110, 110)">
+    <rect width="64" height="64" rx="20" fill="#8E4A4D" />
+    <text x="32" y="42" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="800" fill="#FAF0E6" text-anchor="middle" letter-spacing="1.5">AXS</text>
+    
+    <text x="84" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="30" font-weight="800" fill="#2E2E2E" letter-spacing="-0.5">AXS Labs</text>
+    <text x="84" y="54" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#8E4A4D" letter-spacing="2">HOSPITALITY INFRASTRUCTURE</text>
+  </g>
+
+  <!-- Category Pill -->
+  <g transform="translate(730, 120)">
+    <rect width="360" height="42" rx="21" fill="#FFFFFF" fill-opacity="0.8" stroke="#8F8A87" stroke-opacity="0.3" stroke-width="1" />
+    <circle cx="24" cy="21" r="5" fill="#AEBF97" />
+    <text x="40" y="26" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#2E2E2E">Kolkata • Restaurant Digital Infrastructure</text>
+  </g>
+
+  <!-- Main Headline -->
+  <g transform="translate(110, 260)">
+    <text x="0" y="0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="46" font-weight="800" fill="#2E2E2E" letter-spacing="-1">
+      One Integrated Restaurant
+    </text>
+    <text x="0" y="58" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="46" font-weight="800" fill="url(#brandGrad)" letter-spacing="-1">
+      Growth Infrastructure &amp; AI
+    </text>
+  </g>
+
+  <!-- Subheadline -->
+  <g transform="translate(110, 375)">
+    <text x="0" y="0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="19" font-weight="500" fill="#4A4644">
+      Streamline operations, eliminate 20%–30% aggregator commission losses,
+    </text>
+    <text x="0" y="28" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="19" font-weight="500" fill="#4A4644">
+      and scale direct diner profitability with unified WhatsApp AI, CRM &amp; Smart Hardware.
+    </text>
+  </g>
+
+  <!-- Feature Tags / Capabilities -->
+  <g transform="translate(110, 470)">
+    <!-- Pill 1 -->
+    <rect x="0" y="0" width="220" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#8F8A87" stroke-opacity="0.25" />
+    <text x="110" y="27" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#8E4A4D" text-anchor="middle">0% Commission Direct Web</text>
+
+    <!-- Pill 2 -->
+    <rect x="236" y="0" width="230" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#8F8A87" stroke-opacity="0.25" />
+    <text x="351" y="27" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#8E4A4D" text-anchor="middle">WhatsApp Cloud API Bot</text>
+
+    <!-- Pill 3 -->
+    <rect x="482" y="0" width="220" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#8F8A87" stroke-opacity="0.25" />
+    <text x="592" y="27" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#8E4A4D" text-anchor="middle">Automated Guest CRM</text>
+
+    <!-- Pill 4 -->
+    <rect x="718" y="0" width="260" height="44" rx="14" fill="#8E4A4D" />
+    <text x="848" y="27" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FAF0E6" text-anchor="middle">www.axslabs.in</text>
+  </g>
+</svg>

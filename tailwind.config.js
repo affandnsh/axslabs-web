@@ -14,6 +14,7 @@ export default {
         'deep-mauve': '#8E4A4D',// Strong Emphasis (Buttons/CTAs)
         sage: '#AEBF97',        // Success/Botanical accents (Sage Green)
         'slate-grey': '#8F8A87',// Borders/Subtle details (Slate Grey)
+        'muted-slate': '#4A4644', // Darkened Slate for WCAG AA compliance (4.5:1+ contrast)
         charcoal: '#2E2E2E',    // Text/Headings (Charcoal)
       },
       fontFamily: {
