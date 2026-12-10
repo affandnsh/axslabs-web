@@ -52,10 +52,10 @@ export default function About({ onOpenConsultation }) {
           
           {/* Left Column: Visual Leadership Card */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 relative"
           >
             <div className="glass-card rounded-4xl p-8 border border-white/80 shadow-glass relative bg-gradient-to-br from-white/70 to-[#E1C7BA]/30 overflow-hidden">
@@ -101,10 +101,10 @@ export default function About({ onOpenConsultation }) {
 
           {/* Right Column: Mission & Strategic Approach */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.26, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <p className="text-sm text-[#4A4644] font-medium leading-relaxed mb-6">

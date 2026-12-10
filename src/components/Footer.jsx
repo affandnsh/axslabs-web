@@ -114,9 +114,9 @@ export default function Footer() {
 
           {/* Quick Links (Col 6-8) */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8E4A4D] mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#8E4A4D] mb-4">
               Infrastructure &amp; Plans
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {navLinks.map((item) => (
                 <li key={item.name}>
@@ -135,9 +135,9 @@ export default function Footer() {
 
           {/* Compliance & Contact (Col 9-12) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8E4A4D] mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#8E4A4D] mb-4">
               Registered Office &amp; Contact
-            </h3>
+            </h2>
             
             <div className="space-y-3.5 text-xs text-[#2E2E2E]">
               <div className="flex items-start gap-2.5">

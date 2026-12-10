@@ -147,9 +147,15 @@ export default function Ecosystem({ onOpenConsultation }) {
           </div>
 
           <div className="bg-white p-3 rounded-xl border border-white text-center space-y-2">
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#E1C7BA]/50 flex items-center justify-center text-[#8E4A4D] border border-white">
-              <QrCode className="w-7 h-7 text-[#8E4A4D]" />
-            </div>
+            <img
+              src="/axs-nfc-standee.svg"
+              alt="AXSessories Smart Matte NFC and Dynamic QR Restaurant Table Standee"
+              width={320}
+              height={140}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto w-full max-w-[240px] h-auto rounded-xl object-contain"
+            />
             <p className="font-bold text-[#2E2E2E] text-xs">Table 12 Smart Standee</p>
             <p className="text-[10px] text-[#4A4644] font-medium">Tap phone or scan camera to launch 0% fee digital menu &amp; loyalty</p>
           </div>
@@ -188,12 +194,12 @@ export default function Ecosystem({ onOpenConsultation }) {
             return (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                className="glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/80 hover:border-[#8E4A4D]/30 transition-all duration-300 shadow-glass relative group bg-white/75"
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.25, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
+                className="glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/80 hover:border-[#8E4A4D]/30 shadow-glass relative group bg-white/75 will-change-transform"
               >
                 <div>
                   {/* Top Badge & Header */}

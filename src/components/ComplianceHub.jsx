@@ -106,9 +106,9 @@ export default function ComplianceHub() {
         {/* Tab Content Display */}
         <motion.div
           key={activeTab}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
           className="glass-card rounded-3xl p-6 sm:p-10 border border-white/90 shadow-glass bg-white/80"
         >
           {/* TAB 1: REFUND & PAYMENT POLICY */}

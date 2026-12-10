@@ -13,7 +13,13 @@ export default function SavingsCalculator({ onOpenConsultation }) {
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 relative bg-[#FAF0E6]" aria-labelledby="calculator-heading">
-      <div className="max-w-5xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-5xl mx-auto"
+      >
         <div className="glass-card rounded-4xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-glass relative overflow-hidden bg-gradient-to-br from-white/70 via-white/50 to-[#E1C7BA]/40">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -133,7 +139,7 @@ export default function SavingsCalculator({ onOpenConsultation }) {
           </div>
 
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

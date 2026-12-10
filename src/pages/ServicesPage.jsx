@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Bot, 
@@ -41,6 +41,17 @@ import {
 export default function ServicesPage({ onOpenConsultation }) {
   const [activePolicyTab, setActivePolicyTab] = useState('refund');
   const [activePreviewTab, setActivePreviewTab] = useState('whatsapp');
+
+  useEffect(() => {
+    document.title = 'Services, Automations & Pricing | AXS Labs Restaurant Infrastructure';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Explore AXS Labs 4-pillar restaurant infrastructure: AXS Lync WhatsApp AI ordering, AXS CRM intelligence, AXS Studio marketing, 11 core automations, and transparent setup plans starting at ₹35,000.'
+      );
+    }
+  }, []);
 
   // The 4 Integrated Infrastructure Pillars
   const pillars = [
@@ -265,58 +276,52 @@ export default function ServicesPage({ onOpenConsultation }) {
     <div className="pt-28 pb-20 overflow-x-hidden min-h-screen bg-[#FAF0E6] text-[#2E2E2E]">
       
       {/* ========================================================
-          A. PAGE HERO SECTION
+          A. PAGE HERO SECTION (Instant LCP — No initial opacity delay)
       ======================================================== */}
       <section className="relative px-4 sm:px-6 lg:px-8 pb-20 overflow-hidden">
+        {/* Instant-paint Static Poster Backdrop */}
+        <div className="absolute inset-0 -z-20 pointer-events-none" aria-hidden="true">
+          <img
+            src="/hero-poster.webp"
+            alt=""
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            decoding="sync"
+            className="w-full h-full object-cover opacity-65"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF0E6]/65 via-[#FAF0E6]/80 to-[#FAF0E6]" />
+        </div>
+
         {/* Ambient Glow Orbs */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#D8959B]/25 via-[#C77389]/20 to-[#FAF0E6]/10 rounded-full orb-glow -z-10" />
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#AEBF97]/25 rounded-full orb-glow -z-10" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-[#D8959B]/25 via-[#C77389]/20 to-[#FAF0E6]/10 rounded-full orb-glow -z-10" aria-hidden="true" />
+        <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#AEBF97]/25 rounded-full orb-glow -z-10" aria-hidden="true" />
 
         <div className="max-w-6xl mx-auto text-center">
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-bold text-[#8E4A4D] uppercase tracking-wider mb-6 shadow-sm"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs sm:text-sm font-bold text-[#8E4A4D] uppercase tracking-wider mb-6 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#C77389]" />
             <span>Restaurant Technology | Digital Infrastructure | AI &amp; Automation</span>
-          </motion.div>
+          </div>
 
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-4xl mx-auto"
-          >
+          {/* Single Semantic <h1> — Immediate First Paint */}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-4xl mx-auto">
             One Integrated Restaurant{' '}
             <span className="bg-gradient-to-r from-[#8E4A4D] via-[#C77389] to-[#8E4A4D] bg-clip-text text-transparent">
               Growth Infrastructure
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 text-base sm:text-xl text-[#4A4644] max-w-3xl mx-auto font-medium leading-relaxed"
-          >
+          <p className="mt-6 text-base sm:text-xl text-[#4A4644] max-w-3xl mx-auto font-medium leading-relaxed">
             We don't sell fragmented tools. AXS Labs unifies your ordering, customer intelligence, automation, and marketing into a single revenue engine—eliminating 20%–30% aggregator commission losses.
-          </motion.p>
+          </p>
 
           {/* Quick CTA Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4"
-          >
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={onOpenConsultation}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-[#8E4A4D] hover:bg-[#723a3d] text-[#FAF0E6] font-bold text-sm sm:text-base shadow-soft-lift hover:shadow-glow transition-all duration-300 hover:-translate-y-0.5 focus:ring-2 focus:ring-[#8E4A4D]/50"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-[#8E4A4D] hover:bg-[#723a3d] text-[#FAF0E6] font-bold text-sm sm:text-base shadow-soft-lift transition-transform duration-200 hover:-translate-y-0.5 focus:ring-2 focus:ring-[#8E4A4D]/50"
               aria-label="Start your restaurant infrastructure deployment"
             >
               <span>Deploy Infrastructure</span>
@@ -325,24 +330,19 @@ export default function ServicesPage({ onOpenConsultation }) {
 
             <a
               href="#pricing"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl glass-card hover:bg-white/80 border border-[#8F8A87]/30 text-[#2E2E2E] font-bold text-sm sm:text-base transition-all duration-200"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl glass-card hover:bg-white/80 border border-[#8F8A87]/30 text-[#2E2E2E] font-bold text-sm sm:text-base transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>View Pricing Plans</span>
               <ChevronDown className="w-4 h-4 text-[#8E4A4D]" />
             </a>
-          </motion.div>
+          </div>
 
-          {/* Custom Architectural UI Mockups (Interactive Glass Previews) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-14 max-w-5xl mx-auto glass-card rounded-4xl p-6 sm:p-8 border border-white/90 shadow-glass text-left overflow-hidden bg-white/70"
-          >
+          {/* Custom Architectural UI Mockups (Interactive Matte Glass Previews) */}
+          <div className="mt-14 max-w-5xl mx-auto glass-card rounded-4xl p-6 sm:p-8 border border-white/90 shadow-glass text-left overflow-hidden bg-white/75">
             {/* Visual Header with Tab Switcher */}
             <div className="flex flex-wrap items-center justify-between pb-5 border-b border-[#8F8A87]/20 gap-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-3 h-3 rounded-full bg-[#AEBF97] animate-ping" />
+                <div className="w-3 h-3 rounded-full bg-[#AEBF97]" />
                 <span className="text-xs font-extrabold uppercase tracking-wider text-[#8E4A4D]">
                   Live System Interface Architecture
                 </span>
@@ -428,9 +428,9 @@ export default function ServicesPage({ onOpenConsultation }) {
                     <span className="text-xs font-bold text-[#8E4A4D] uppercase tracking-wider">
                       Conversational Operations Architecture
                     </span>
-                    <h3 className="text-2xl font-black text-[#2E2E2E]">
+                    <h2 className="text-2xl font-black text-[#2E2E2E]">
                       Direct WhatsApp Ordering &amp; Table Booking
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#4A4644] font-medium leading-relaxed">
                       Every patron interacts through natural language on WhatsApp. Menu selections, modifier add-ons, allergy notices, and table preferences are parsed by our NLP engine in 1.2 seconds, directly firing KOT tickets to your kitchen POS.
                     </p>
@@ -487,9 +487,9 @@ export default function ServicesPage({ onOpenConsultation }) {
                     <span className="text-xs font-bold text-[#8E4A4D] uppercase tracking-wider">
                       First-Party Intelligence Engine
                     </span>
-                    <h3 className="text-2xl font-black text-[#2E2E2E]">
+                    <h2 className="text-2xl font-black text-[#2E2E2E]">
                       Own 100% of Your Diner Relationships
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#4A4644] font-medium leading-relaxed">
                       Unlike aggregators that mask phone numbers, AXS CRM logs every diner profile with lifetime spend, visit frequency, and favorite dishes. Automated triggers engage customers on birthdays, slow Tuesday lunches, and when they haven’t ordered in 30 days.
                     </p>
@@ -504,10 +504,16 @@ export default function ServicesPage({ onOpenConsultation }) {
               {activePreviewTab === 'hardware' && (
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                   <div className="md:col-span-5 bg-[#FAF0E6] p-6 rounded-3xl border border-[#8F8A87]/20 text-center space-y-3">
-                    <div className="w-16 h-16 rounded-2xl bg-[#E1C7BA] flex items-center justify-center mx-auto text-[#8E4A4D] border border-white shadow-sm">
-                      <QrCode className="w-10 h-10 text-[#8E4A4D]" />
-                    </div>
-                    <h4 className="font-black text-sm text-[#2E2E2E]">Smart Matte NFC / Dynamic QR Standee</h4>
+                    <img
+                      src="/axs-nfc-standee.svg"
+                      alt="AXSessories Smart Matte NFC and Dynamic QR Restaurant Table Standee"
+                      width={320}
+                      height={140}
+                      loading="lazy"
+                      decoding="async"
+                      className="mx-auto w-full max-w-[260px] h-auto rounded-2xl object-contain"
+                    />
+                    <h3 className="font-black text-sm text-[#2E2E2E]">Smart Matte NFC / Dynamic QR Standee</h3>
                     <p className="text-xs text-[#4A4644]">Positioned on Dining Table 04</p>
                     <div className="flex justify-center gap-2 pt-1">
                       <span className="text-[10px] bg-white px-3 py-1 rounded-full font-bold text-[#8E4A4D] border border-white">Tap NFC (Apple / Android)</span>
@@ -519,9 +525,9 @@ export default function ServicesPage({ onOpenConsultation }) {
                     <span className="text-xs font-bold text-[#8E4A4D] uppercase tracking-wider">
                       On-Premise Physical Integration
                     </span>
-                    <h3 className="text-2xl font-black text-[#2E2E2E]">
+                    <h2 className="text-2xl font-black text-[#2E2E2E]">
                       Table Standees That Onboard Diners in 3 Seconds
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#4A4644] font-medium leading-relaxed">
                       Custom branded wooden and matte acrylic hardware connects the physical table to your digital database. Diners tap with their smartphone to open the direct menu, claim table loyalty discounts, and leave automated 5-star Google reviews.
                     </p>
@@ -533,7 +539,7 @@ export default function ServicesPage({ onOpenConsultation }) {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -556,12 +562,17 @@ export default function ServicesPage({ onOpenConsultation }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {pillars.map((pillar) => {
+            {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <div 
+                <motion.div 
                   key={pillar.id}
-                  className="glass-card rounded-3xl p-8 border border-white/90 shadow-glass flex flex-col justify-between hover:shadow-glass-hover transition-all duration-300 relative group bg-white/75"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.25, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
+                  className="glass-card rounded-3xl p-8 border border-white/90 shadow-glass flex flex-col justify-between hover:shadow-glass-hover relative group bg-white/75 will-change-transform"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -605,7 +616,7 @@ export default function ServicesPage({ onOpenConsultation }) {
                     <Sparkles className="w-3.5 h-3.5 text-[#C77389] shrink-0" />
                     <span>Backbone: {pillar.systemBackbone}</span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -632,9 +643,13 @@ export default function ServicesPage({ onOpenConsultation }) {
 
           <div className="space-y-8">
             {automationPriorities.map((group, gIdx) => (
-              <div 
+              <motion.div 
                 key={group.priority}
-                className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-glass bg-white/70 relative overflow-hidden"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.25, delay: gIdx * 0.03, ease: [0.16, 1, 0.3, 1] }}
+                className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-glass bg-white/75 relative overflow-hidden"
               >
                 {/* Priority Label Header */}
                 <div className="flex flex-wrap items-center justify-between pb-4 border-b border-[#8F8A87]/20 gap-3">
@@ -678,7 +693,7 @@ export default function ServicesPage({ onOpenConsultation }) {
                     </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -704,13 +719,18 @@ export default function ServicesPage({ onOpenConsultation }) {
 
           {/* 3 Pricing Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {pricingPlans.map((plan) => (
-              <div
+            {pricingPlans.map((plan, pIdx) => (
+              <motion.div
                 key={plan.name}
-                className={`glass-card rounded-4xl p-8 flex flex-col justify-between border transition-all duration-300 relative ${
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.25, delay: pIdx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
+                className={`glass-card rounded-4xl p-8 flex flex-col justify-between border relative will-change-transform ${
                   plan.isPopular
-                    ? 'border-[#C77389] bg-white/90 shadow-2xl scale-[1.02] ring-2 ring-[#C77389]/30'
-                    : 'border-white/90 bg-white/70 shadow-glass'
+                    ? 'border-[#C77389] bg-white/90 shadow-2xl ring-2 ring-[#C77389]/30'
+                    : 'border-white/90 bg-white/75 shadow-glass'
                 }`}
               >
                 {/* Popular Badge */}
@@ -768,7 +788,7 @@ export default function ServicesPage({ onOpenConsultation }) {
                   <button
                     onClick={onOpenConsultation}
                     aria-label={`Select ${plan.name} and book onboarding consultation`}
-                    className={`w-full py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-200 shadow-md ${
+                    className={`w-full py-3.5 px-4 rounded-2xl font-bold text-sm transition-colors duration-200 shadow-md ${
                       plan.isPopular
                         ? 'bg-[#8E4A4D] hover:bg-[#783e41] text-[#FAF0E6]'
                         : 'bg-white hover:bg-[#8E4A4D] text-[#8E4A4D] hover:text-[#FAF0E6] border border-[#8E4A4D]/30'
@@ -777,7 +797,7 @@ export default function ServicesPage({ onOpenConsultation }) {
                     <span>Deploy {plan.name}</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 

@@ -18,8 +18,8 @@ export default {
         charcoal: '#2E2E2E',    // Text/Headings (Charcoal)
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Cabinet Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Plus Jakarta Sans Fallback"', 'system-ui', 'sans-serif'],
+        display: ['"Cabinet Grotesk"', '"Plus Jakarta Sans"', '"Plus Jakarta Sans Fallback"', 'sans-serif'],
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(142, 74, 77, 0.08)',

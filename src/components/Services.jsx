@@ -132,12 +132,12 @@ export default function Services({ onOpenConsultation }) {
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className={`glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/80 hover:border-[#8E4A4D]/40 hover:shadow-glass-hover transition-all duration-300 relative group overflow-hidden ${
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.25, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
+                className={`glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/80 hover:border-[#8E4A4D]/40 hover:shadow-glass-hover relative group overflow-hidden will-change-transform ${
                   isFeatured ? 'bg-white/60' : 'bg-white/45'
                 }`}
               >
@@ -212,10 +212,10 @@ export default function Services({ onOpenConsultation }) {
 
         {/* Prominent Explore Full Architecture & Investment Plans Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mt-14 p-6 sm:p-8 rounded-3xl glass-card border border-white/90 shadow-glass flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-white/70 via-white/50 to-[#E1C7BA]/30"
         >
           <div>

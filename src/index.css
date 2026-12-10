@@ -2,10 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Metric-matched fallback to prevent layout shift when Plus Jakarta Sans swaps in */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   }
 
   body {
@@ -30,36 +40,35 @@
 }
 
 @layer components {
-  /* Premium Glassmorphism */
+  /* Subtle Matte Soft-Luxury Glassmorphism (backdrop-blur-md for fast GPU compositing) */
   .glass-card {
-    background: rgba(255, 255, 255, 0.42);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(250, 240, 230, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.68);
     box-shadow: 0 10px 30px -10px rgba(142, 74, 77, 0.08);
   }
 
   .glass-card-hover {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
   }
   .glass-card-hover:hover {
-    background: rgba(255, 255, 255, 0.65);
-    border-color: rgba(199, 115, 137, 0.35);
-    box-shadow: 0 20px 40px -12px rgba(142, 74, 77, 0.16);
     transform: translateY(-4px);
   }
 
   .glass-nav {
-    background: rgba(250, 240, 230, 0.75);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(143, 138, 135, 0.15);
+    background: rgba(250, 240, 230, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(143, 138, 135, 0.18);
   }
 
   .glass-pill {
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
   }
 
   .soft-border {
@@ -69,7 +78,22 @@
 
 /* Subtle background glowing orbs */
 .orb-glow {
-  filter: blur(80px);
-  opacity: 0.5;
+  filter: blur(72px);
+  opacity: 0.45;
   pointer-events: none;
+}
+
+/* Accessibility: Respect user prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

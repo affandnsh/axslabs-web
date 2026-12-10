@@ -71,10 +71,10 @@ export default function Navbar({ onOpenConsultation }) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8 pt-3 pb-2">
       <div 
-        className={`max-w-7xl mx-auto rounded-3xl transition-all duration-300 ${
+        className={`max-w-7xl mx-auto rounded-3xl transition-colors duration-200 py-3 px-5 sm:px-7 ${
           isScrolled 
-            ? 'glass-card shadow-glass border-white/70 bg-[#FAF0E6]/90 backdrop-blur-xl py-2.5 px-5 sm:px-6' 
-            : 'bg-white/50 backdrop-blur-md border border-white/60 py-3.5 px-6 sm:px-8'
+            ? 'glass-card shadow-glass border-white/70 bg-[#FAF0E6]/90 backdrop-blur-md' 
+            : 'bg-white/55 backdrop-blur-md border border-white/65'
         }`}
       >
         <div className="flex items-center justify-between">
@@ -165,7 +165,7 @@ export default function Navbar({ onOpenConsultation }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mt-2 mx-auto max-w-7xl glass-card bg-[#FAF0E6]/95 backdrop-blur-2xl rounded-3xl p-5 border border-white/70 shadow-glass"
+            className="md:hidden mt-2 mx-auto max-w-7xl glass-card bg-[#FAF0E6]/95 backdrop-blur-md rounded-3xl p-5 border border-white/70 shadow-glass"
           >
             <div className="flex flex-col gap-1.5">
               {navItems.map((item) => {
